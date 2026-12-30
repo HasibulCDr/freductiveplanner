@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focusflow — Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33d5eda2495be757===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C7F747',
+        'on-primary': '#17152F',
+        'primary-container': '#F0F8DC',
+        'on-primary-container': '#17152F',
+        'secondary': '#8065E9',
+        'on-secondary': '#0F0D1E',
+        'secondary-emphasis': '#6648D9',
+        'on-secondary-emphasis': '#FFFFFF',
+        'secondary-container': '#F0EDFF',
+        'on-secondary-container': '#4C35B0',
+        'surface': '#F7F6FF',
+        'on-surface': '#17152F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF9FF',
+        'surface-container': '#F2F0FC',
+        'on-surface-variant': '#6D6A82',
+        'outline': '#E6E3F3',
+        'outline-variant': '#D5D0EA',
+        'success': '#2E9E3B',
+        'on-success': '#232323',
+        'success-container': '#F0F8DC',
+        'on-success-container': '#1D5E26',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'heatmap-0': '#F0EEF9',
+        'heatmap-1': '#E2F7B5',
+        'heatmap-2': '#C7F747',
+        'heatmap-3': '#8ED629',
+        'heatmap-4': '#52B014',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface-container-lowest border-r border-outline hidden lg:flex flex-col justify-between min-h-screen p-4">
+      <div class="flex flex-col gap-6">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-emphasis">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#C7F747"></rect>
+            <rect x="12" y="12" width="14" height="14" rx="4" fill="#8065E9"></rect>
+            <path d="M12 12H16V16H12V12Z" fill="#17152F"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight uppercase" data-design-text-token="title-lg">Focusflow</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../goals/Goals.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">track_changes</span>
+            <span data-design-text-token="label-lg">Goals</span>
+          </a>
+          <a href="../projects/Projects.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../planner/Planner.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Planner</span>
+          </a>
+          <a href="../progress/Progress.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Progress</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-4 border-t border-outline">
+        <button type="button" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </button>
+        <button type="button" class="flex items-center justify-between gap-2.5 p-2 rounded-md hover:bg-surface-container transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJS_USwB8ElI_rbH0wlyCR3y_Re_5wodZkrPfWT6VD6d0mw6dkt75NEDXW6O4Ej4wpzfbdu12dgxIgtrJ9Wf6MS3Mc9Y8IsHlIb0Vm9a-8kbYZ6skS4YUoX1Ja1jVC2ueyZOzkkvOL6n49yRzc_9EG05bEYna8L7yaWgR390Lc_nVAdUeU0VE8JVncVb4-L8ieX22SUIKGs4OKO-o8rpzOqPiRBAjWnirYiju9xLLk_DU-tBvL" alt="Alex" class="w-9 h-9 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="f3bd97dcf97c6e66===../../images/avatar_alex.jpg">
+            <div class="min-w-0">
+              <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Alex</p>
+              <p class="text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Student</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-outline px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-md">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">Workspace</span>
+            <span class="text-on-surface-variant" aria-hidden="true">/</span>
+            <span class="text-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">Planner</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative hidden sm:flex items-center w-64">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search anything</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search anything..." class="w-full rounded-full border border-outline bg-surface-container-lowest pl-10 pr-4 py-1.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none">
+          </label>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span role="status" aria-label="Unread notifications" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <button type="button" aria-label="Profile menu" class="inline-flex items-center gap-1.5 p-1 pr-2 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJS_USwB8ElI_rbH0wlyCR3y_Re_5wodZkrPfWT6VD6d0mw6dkt75NEDXW6O4Ej4wpzfbdu12dgxIgtrJ9Wf6MS3Mc9Y8IsHlIb0Vm9a-8kbYZ6skS4YUoX1Ja1jVC2ueyZOzkkvOL6n49yRzc_9EG05bEYna8L7yaWgR390Lc_nVAdUeU0VE8JVncVb4-L8ieX22SUIKGs4OKO-o8rpzOqPiRBAjWnirYiju9xLLk_DU-tBvL" alt="Alex" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="f3bd97dcf97c6e66===../../images/avatar_alex.jpg">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Planner Content -->
+      <main class="flex-1 p-6 lg:p-8 max-w-[1360px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Your Planner</h1>
+            <p class="text-body-lg text-on-surface-variant mt-1" data-design-text-token="body-lg">Make time for the things that move you forward.</p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;planner-add-task-modal&#39;).showModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change self-start sm:self-auto shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add task</span>
+          </button>
+        </section>
+
+        <!-- Section 1: View Switcher & Date Selector -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Planner views" class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container border border-outline">
+              <button role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full text-on-surface-variant font-label text-label-md hover:text-on-surface">
+                <span data-design-text-token="label-md">Daily</span>
+              </button>
+              <button role="tab" aria-selected="true" class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-md border border-outline">
+                <span data-design-text-token="label-md">Weekly</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full text-on-surface-variant font-label text-label-md hover:text-on-surface">
+                <span data-design-text-token="label-md">Calendar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" aria-label="Previous week" class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <span class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Dec 28 – Jan 3</span>
+            <button type="button" aria-label="Next week" class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md hover:opacity-90" data-design-text-token="label-md">Today</button>
+          </div>
+        </section>
+
+        <!-- Section 2: Weekly Overview 7-Day Strip -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <button type="button" class="bg-primary-container border border-on-primary rounded-lg p-3.5 flex flex-col items-start gap-1 text-left">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-primary-container uppercase" data-design-text-token="label-sm">Mon</span>
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-primary-container tabular-nums" data-design-text-token="headline-md">28</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 tasks</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Tue</span>
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">29</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">2 tasks</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Wed</span>
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">30</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">1 task</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Thu</span>
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">31</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">1 task</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Fri</span>
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">1</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">2 tasks</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Sat</span>
+              <span class="w-2 h-2 rounded-full bg-surface-container"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">2</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">0 tasks</span>
+          </button>
+
+          <button type="button" class="bg-surface-container-lowest border border-outline rounded-lg p-3.5 flex flex-col items-start gap-1 text-left hover:border-secondary transition-colors duration-state-change">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Sun</span>
+              <span class="w-2 h-2 rounded-full bg-surface-container"></span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+            <span class="text-label-sm text-on-surface-variant tabular-nums">0 tasks</span>
+          </button>
+        </section>
+
+        <!-- Main Planner Workspace: Weekly Schedule + Side Panels -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Section 3: Weekly Task Schedule -->
+          <div class="xl:col-span-8 flex flex-col gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+              <!-- Monday -->
+              <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-3">
+                <header class="flex items-center justify-between pb-2 border-b border-outline">
+                  <span class="font-title text-title-md text-on-surface">Monday, Dec 28</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Today</span>
+                </header>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Portfolio Website</span>
+                  <p class="font-title text-title-md text-on-surface">Finish homepage layout</p>
+                  <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm self-start">High</span>
+                </div>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Frontend Dev</span>
+                  <p class="font-title text-title-md text-on-surface">Study React hooks</p>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">Medium</span>
+                </div>
+              </article>
+
+              <!-- Tuesday -->
+              <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-3">
+                <header class="flex items-center justify-between pb-2 border-b border-outline">
+                  <span class="font-title text-title-md text-on-surface">Tuesday, Dec 29</span>
+                  <span class="text-label-sm text-on-surface-variant tabular-nums">2 tasks</span>
+                </header>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Portfolio Website</span>
+                  <p class="font-title text-title-md text-on-surface">Build navigation component</p>
+                  <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm self-start">High</span>
+                </div>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Personal Brand</span>
+                  <p class="font-title text-title-md text-on-surface">Review design references</p>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm self-start">Low</span>
+                </div>
+              </article>
+
+              <!-- Wednesday -->
+              <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-3">
+                <header class="flex items-center justify-between pb-2 border-b border-outline">
+                  <span class="font-title text-title-md text-on-surface">Wednesday, Dec 30</span>
+                  <span class="text-label-sm text-on-surface-variant tabular-nums">1 task</span>
+                </header>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Portfolio Website</span>
+                  <p class="font-title text-title-md text-on-surface">Work on responsive design</p>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">Medium</span>
+                </div>
+              </article>
+
+              <!-- Thursday -->
+              <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-3">
+                <header class="flex items-center justify-between pb-2 border-b border-outline">
+                  <span class="font-title text-title-md text-on-surface">Thursday, Dec 31</span>
+                  <span class="text-label-sm text-on-surface-variant tabular-nums">1 task</span>
+                </header>
+                <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                  <span class="text-label-sm text-on-secondary-container font-label">Portfolio Website</span>
+                  <p class="font-title text-title-md text-on-surface">Complete portfolio sections</p>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">Medium</span>
+                </div>
+              </article>
+
+              <!-- Friday -->
+              <article class="bg-surface-container-lowest border border-outline rounded-xl p-4 flex flex-col gap-3 md:col-span-2">
+                <header class="flex items-center justify-between pb-2 border-b border-outline">
+                  <span class="font-title text-title-md text-on-surface">Friday, Jan 1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Milestone day</span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3 rounded-md border border-outline bg-surface-container-low cursor-grab flex flex-col gap-1.5">
+                    <span class="text-label-sm text-on-secondary-container font-label">Portfolio Website</span>
+                    <p class="font-title text-title-md text-on-surface">Test portfolio</p>
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">Medium</span>
+                  </div>
+                  <div class="p-3 rounded-md border border-outline bg-primary-container cursor-grab flex flex-col gap-1.5">
+                    <span class="text-label-sm text-on-primary-container font-label">Milestone</span>
+                    <p class="font-title text-title-md text-on-primary-container">Publish first version</p>
+                    <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm self-start">High</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Section 6: Optional Time Blocking -->
+            <article class="bg-surface-container-lowest border border-outline rounded-xl p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Optional time blocking</h2>
+                  <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reserve focus blocks for today without rigid minute-by-minute pressure.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-outline-variant text-secondary focus:ring-secondary">
+                  <span class="font-label text-label-md text-on-surface">Show timeline</span>
+                </label>
+              </header>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-4 p-3 rounded-lg bg-primary-container border border-outline">
+                  <span class="font-label text-label-md text-on-primary-container tabular-nums w-32 shrink-0">09:00 – 10:30</span>
+                  <span class="font-title text-title-md text-on-primary-container flex-1">Finish homepage layout</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm">Scheduled</span>
+                </div>
+                <div class="flex items-center gap-4 p-3 rounded-lg bg-secondary-container border border-outline">
+                  <span class="font-label text-label-md text-on-secondary-container tabular-nums w-32 shrink-0">14:00 – 15:00</span>
+                  <span class="font-title text-title-md text-on-surface flex-1">Study React hooks</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm">Scheduled</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Side Panels: Daily Priorities & Task Inbox -->
+          <div class="xl:col-span-4 flex flex-col gap-5">
+
+            <!-- Section 5: Daily Priorities -->
+            <article class="bg-surface-container-lowest border border-outline rounded-xl p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Today&#39;s priorities</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Top 3</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="flex items-center gap-3 p-3 rounded-md border border-outline">
+                  <input type="checkbox" class="w-5 h-5 rounded-full border-outline-variant text-success focus:ring-secondary">
+                  <span class="text-body-md text-on-surface flex-1">Finish homepage layout</span>
+                </li>
+                <li class="flex items-center gap-3 p-3 rounded-md border border-outline">
+                  <input type="checkbox" class="w-5 h-5 rounded-full border-outline-variant text-success focus:ring-secondary">
+                  <span class="text-body-md text-on-surface flex-1">Study React hooks</span>
+                </li>
+                <li class="flex items-center gap-3 p-3 rounded-md border border-outline">
+                  <input type="checkbox" checked class="w-5 h-5 rounded-full border-outline-variant text-success focus:ring-secondary">
+                  <span class="text-body-md text-on-surface-variant line-through flex-1">Write blog draft</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Section 4: Task Inbox (Unscheduled Tasks) -->
+            <article class="bg-surface-container-low border border-outline rounded-xl p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Unscheduled tasks</h2>
+                  <p class="text-body-sm text-on-surface-variant">Drag into any day to schedule</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm tabular-nums">3</span>
+              </header>
+
+              <ul class="flex flex-col gap-2.5">
+                <li class="p-3 rounded-md bg-surface-container-lowest border border-outline cursor-grab flex items-center justify-between gap-2 hover:border-secondary">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                    <span class="text-body-md text-on-surface">Research hosting options</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Low</span>
+                </li>
+                <li class="p-3 rounded-md bg-surface-container-lowest border border-outline cursor-grab flex items-center justify-between gap-2 hover:border-secondary">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                    <span class="text-body-md text-on-surface">Learn CSS Grid</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Medium</span>
+                </li>
+                <li class="p-3 rounded-md bg-surface-container-lowest border border-outline cursor-grab flex items-center justify-between gap-2 hover:border-secondary">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                    <span class="text-body-md text-on-surface">Write project documentation</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Low</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <dialog id="planner-add-task-modal" aria-labelledby="planner-task-title" class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline p-6 text-on-surface shadow-xl backdrop:bg-on-surface/40">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-outline">
+      <div>
+        <h2 id="planner-task-title" class="font-headline text-headline-md text-on-surface">Add task</h2>
+        <p class="text-body-sm text-on-surface-variant mt-1">Plan a realistic task with optional duration and notes.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;planner-add-task-modal&#39;).close()" aria-label="Close dialog" class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="py-4 flex flex-col gap-3.5">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-on-surface">Task title</span>
+        <input type="text" placeholder="e.g., Build responsive footer" class="w-full rounded-md border border-outline bg-surface-container-lowest px-3.5 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Associated project</span>
+          <select class="w-full rounded-md border border-outline bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            <option>Portfolio Website</option>
+            <option>Build a Personal Brand</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Associated goal</span>
+          <select class="w-full rounded-md border border-outline bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            <option>Become a Frontend Developer</option>
+            <option>Build a Personal Brand</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Due date</span>
+          <input type="date" value="2026-12-29" class="w-full rounded-md border border-outline bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Priority</span>
+          <select class="w-full rounded-md border border-outline bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            <option>High</option>
+            <option selected>Medium</option>
+            <option>Low</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Duration (opt.)</span>
+          <input type="text" placeholder="45 min" class="w-full rounded-md border border-outline bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+        </label>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-on-surface">Notes</span>
+        <textarea rows="2" placeholder="Any helpful links or context..." class="w-full rounded-md border border-outline bg-surface-container-lowest px-3.5 py-2 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></textarea>
+      </label>
+      <footer class="flex items-center justify-end gap-3 pt-3 border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;planner-add-task-modal&#39;).close()" class="px-4 py-2 rounded-full border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Save task</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-nav-drawer" aria-label="Mobile navigation" class="m-0 h-full max-h-screen w-72 rounded-r-xl bg-surface-container-lowest border-r border-outline p-5 backdrop:bg-on-surface/40">
+    <div class="flex items-center justify-between mb-6">
+      <span class="font-headline text-title-lg text-on-surface uppercase">Focusflow</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close menu" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1">
+      <a href="../dashboard/Dashboard.html" class="px-3.5 py-2.5 rounded-md text-on-surface-variant font-label text-label-lg">Dashboard</a>
+      <a href="../goals/Goals.html" class="px-3.5 py-2.5 rounded-md text-on-surface-variant font-label text-label-lg">Goals</a>
+      <a href="../projects/Projects.html" class="px-3.5 py-2.5 rounded-md text-on-surface-variant font-label text-label-lg">Projects</a>
+      <a href="../planner/Planner.html" class="px-3.5 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">Planner</a>
+      <a href="../progress/Progress.html" class="px-3.5 py-2.5 rounded-md text-on-surface-variant font-label text-label-lg">Progress</a>
+    </nav>
+  </dialog>
+
+
+</body></html>
