@@ -4,9 +4,9 @@ export const ASSETS = {
   avatarAlex:
     'https://lh3.googleusercontent.com/aida/ALJJyrBJS_USwB8ElI_rbH0wlyCR3y_Re_5wodZkrPfWT6VD6d0mw6dkt75NEDXW6O4Ej4wpzfbdu12dgxIgtrJ9Wf6MS3Mc9Y8IsHlIb0Vm9a-8kbYZ6skS4YUoX1Ja1jVC2ueyZOzkkvOL6n49yRzc_9EG05bEYna8L7yaWgR390Lc_nVAdUeU0VE8JVncVb4-L8ieX22SUIKGs4OKO-o8rpzOqPiRBAjWnirYiju9xLLk_DU-tBvL',
   laptopFocus:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCHZQ1js6P4V4Swfwc-SHILldpIRsb4yW00Ybe4QX0OAqj_H1KkPQseZwzh2iFGc_eUuqECip6yYidNWvzjMQFZhuVW43v-dWFm6iim6_jMcqaSwp9m_1Wh21zsyd0bDORZNyQd5YnplMCVKhFBUrKhRzlebdMqcA7p6CAOLqCHEnNurULtvU1eHQKP3iX_w5pePUXCH59oGebcuHJfHHLsayvO_sC_HRemryFi8R_ZmJZvYEZ56w',
+    '/images/focusflow-productivity-dashboard-laptop.png',
   calendarMilestone:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCSiWiyOXlig5-QkKS-bAehhcLHfrNhWJjf13IS3-rSxLTp1DK-AxFAKtuMRL-hOiqh2wYsrLeSVVbBAAvMYmaOkxb_dFYFOGPCFaOw-uW8Qo0OkCv4xy0ORabjIMqrUXPBawcY3lbEqzHmB7etv7ExEWkKUBjiej5DtN-Wh5OtiL6HlPoEqijUn9AOz_-CXGhBx1uzcT4TkNnXL335FwyUaw-G4_9JZFogSU3MV8toBhHCqD4I7xLCO677s48',
+    'https://cdn-icons-gif.flaticon.com/18990/18990638.gif',
 };
 
 export function getLocalDateIso(date = new Date()): string {
