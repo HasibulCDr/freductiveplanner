@@ -34,7 +34,15 @@ function FocusflowScreens({ onSignOut }: { onSignOut: () => void }) {
 }
 
 function AppShell() {
-  const { user, signOut } = useAuth();
+  const { user, loading, signOut } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center text-on-surface-variant">
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <FocusflowProvider>
