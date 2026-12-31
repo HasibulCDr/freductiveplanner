@@ -40,14 +40,14 @@ export function AuthPage() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-4 sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={mode === 'signup' ? 'Create account' : 'Log in'}
     >
       <div className="absolute inset-0 bg-on-surface/20 backdrop-blur-[2px]" />
-      <div className="relative w-full max-w-md rounded-xl border border-outline bg-surface-container-lowest shadow-lg p-8">
-        <div className="mb-8">
+      <div className="relative my-auto w-full max-w-md rounded-xl border border-outline bg-surface-container-lowest p-5 shadow-lg sm:p-8">
+        <div className="mb-6 sm:mb-8">
           <p className="font-display text-headline-lg text-on-surface">Freductive</p>
           <h1 className="font-display text-title-xl text-on-surface mt-2">
             {mode === 'signup' ? 'Create your account' : 'Welcome back'}
@@ -69,7 +69,7 @@ export function AuthPage() {
                 autoComplete="name"
                 required
                 minLength={2}
-                className="h-11 rounded-md border border-outline bg-surface px-3 outline-none focus:border-secondary"
+                className="h-11 rounded-md border border-outline bg-surface px-3 text-base outline-none focus:border-secondary"
               />
             </label>
           )}
@@ -81,7 +81,7 @@ export function AuthPage() {
               onChange={(event) => setEmail(event.target.value)}
               autoComplete="email"
               required
-              className="h-11 rounded-md border border-outline bg-surface px-3 outline-none focus:border-secondary"
+              className="h-11 rounded-md border border-outline bg-surface px-3 text-base outline-none focus:border-secondary"
             />
           </label>
           <label className="flex flex-col gap-1.5 text-body-sm text-on-surface">
@@ -94,7 +94,7 @@ export function AuthPage() {
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 required
                 minLength={8}
-                className="h-11 w-full rounded-md border border-outline bg-surface px-3 pr-11 outline-none focus:border-secondary"
+                className="h-11 w-full rounded-md border border-outline bg-surface px-3 pr-11 text-base outline-none focus:border-secondary"
               />
               <button
                 type="button"

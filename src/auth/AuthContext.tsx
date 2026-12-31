@@ -16,13 +16,25 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+const authApiUrl = (import.meta.env.VITE_AUTH_API_URL as string | undefined)?.replace(/\/$/, '') || '';
+
 const request = async (path: string, body?: Record<string, string>) => {
-  const response = await fetch(`/api/auth${path}`, {
-    method: body ? 'POST' : 'GET',
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    credentials: 'same-origin',
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${authApiUrl}/api/auth${path}`, {
+      method: body ? 'POST' : 'GET',
+      headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+      credentials: 'include',
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        'Unable to reach the authentication server. On a phone, open the app using your computer\'s network address (not localhost), and make sure both devices are on the same Wi-Fi.',
+      );
+    }
+    throw error;
+  }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || 'Authentication request failed.');
   return payload;

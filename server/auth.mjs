@@ -56,17 +56,23 @@ const getCookie = (request, name) => {
   return undefined;
 };
 
-const setSessionCookie = (response, sessionId) => {
+const setSessionCookie = (request, response, sessionId) => {
   response.cookie(SESSION_COOKIE, sessionId, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: Boolean(request.secure),
     maxAge: SESSION_MAX_AGE,
     path: '/',
   });
 };
 
-const clearSessionCookie = (response) => {
-  response.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', path: '/' });
+const clearSessionCookie = (request, response) => {
+  response.clearCookie(SESSION_COOKIE, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: Boolean(request.secure),
+    path: '/',
+  });
 };
 
 const getSessionUser = (request) => {
@@ -119,7 +125,7 @@ export function createAuthRouter() {
       };
       users.push(user);
       writeJson(USERS_FILE, users);
-      setSessionCookie(response, createSession(user.id));
+      setSessionCookie(request, response, createSession(user.id));
       return response.status(201).json({ user: publicUser(user) });
     } catch (error) {
       console.error('Signup failed:', error);
@@ -141,7 +147,7 @@ export function createAuthRouter() {
       );
       if (!validPassword) return response.status(401).json({ error: 'Incorrect email or password.' });
 
-      setSessionCookie(response, createSession(user.id));
+      setSessionCookie(request, response, createSession(user.id));
       return response.json({ user: publicUser(user) });
     } catch (error) {
       console.error('Signin failed:', error);
@@ -155,7 +161,7 @@ export function createAuthRouter() {
       delete sessions[sessionId];
       writeJson(SESSIONS_FILE, sessions);
     }
-    clearSessionCookie(response);
+    clearSessionCookie(request, response);
     response.json({ ok: true });
   });
 
