@@ -19,7 +19,13 @@ const PAGE_LABELS: Record<NavPage, string> = {
   progress: 'Progress',
 };
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout({
+  children,
+  onSignOut,
+}: {
+  children: React.ReactNode;
+  onSignOut: () => void;
+}) {
   const {
     state,
     activePage,
@@ -137,11 +143,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="flex items-center justify-between gap-2.5 p-2 rounded-md hover:bg-surface-container transition-colors duration-state-change text-left"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={state.profile.avatarUrl}
-                alt={state.profile.name || 'Profile'}
-                className="w-9 h-9 rounded-full object-cover border border-outline shrink-0"
-              />
+              {state.profile.avatarUrl ? (
+                <img
+                  src={state.profile.avatarUrl}
+                  alt={state.profile.name || 'Profile'}
+                  className="w-9 h-9 rounded-full object-cover border border-outline shrink-0"
+                />
+              ) : (
+                <span
+                  className="material-symbols-outlined w-9 h-9 rounded-full border border-outline shrink-0 flex items-center justify-center bg-surface-container text-on-surface-variant"
+                  aria-label={state.profile.name || 'Profile'}
+                >
+                  person
+                </span>
+              )}
               <div className="min-w-0">
                 <p className="font-label text-label-lg text-on-surface truncate">
                   {state.profile.name.trim() || 'Your profile'}
@@ -378,11 +393,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 aria-label="Profile menu"
                 className="inline-flex items-center gap-1.5 p-1 pr-2 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container transition-colors duration-state-change"
               >
-                <img
-                  src={state.profile.avatarUrl}
-                  alt={state.profile.name}
-                  className="w-8 h-8 rounded-full object-cover"
-                />
+                {state.profile.avatarUrl ? (
+                  <img
+                    src={state.profile.avatarUrl}
+                    alt={state.profile.name}
+                    className="w-8 h-8 rounded-full object-cover"
+                  />
+                ) : (
+                  <span
+                    className="material-symbols-outlined w-8 h-8 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant"
+                    aria-label={state.profile.name || 'Profile'}
+                  >
+                    person
+                  </span>
+                )}
                 <span
                   className="material-symbols-outlined text-title-md text-on-surface-variant"
                   aria-hidden="true"
@@ -427,6 +451,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   >
                     <span className="material-symbols-outlined text-title-md">bar_chart</span>
                     Weekly review
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileMenuOpen(false);
+                      onSignOut();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-body-sm text-error hover:bg-error-container"
+                  >
+                    <span className="material-symbols-outlined text-title-md">logout</span>
+                    Log out
                   </button>
                 </div>
               )}

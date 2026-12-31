@@ -1408,7 +1408,7 @@ export function FocusflowProvider({ children }: { children: React.ReactNode }) {
         name: '',
         role: '',
         bio: '',
-        avatarUrl: SEED_STATE.profile.avatarUrl,
+        avatarUrl: '',
         weeklyTarget: 12,
         showTimeBlocking: true,
         dailyReminders: true,

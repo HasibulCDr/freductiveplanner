@@ -124,11 +124,20 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               aria-label="Upload profile photo"
               className="relative group w-14 h-14 rounded-full overflow-hidden border border-outline shrink-0 focus:outline-none focus:ring-2 focus:ring-secondary"
             >
-              <img
-                src={avatarUrl}
-                alt={name || 'Profile'}
-                className="w-full h-full object-cover"
-              />
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={name || 'Profile'}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span
+                  className="material-symbols-outlined w-full h-full flex items-center justify-center bg-surface-container text-on-surface-variant"
+                  aria-label={name || 'Profile'}
+                >
+                  person
+                </span>
+              )}
               <span className="absolute inset-0 bg-on-surface/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-surface-container-lowest">
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   photo_camera
@@ -157,9 +166,9 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 </button>
                 <button
                   type="button"
-                  disabled={avatarUrl === SEED_STATE.profile.avatarUrl}
+                  disabled={!avatarUrl}
                   onClick={() => {
-                    setAvatarUrl(SEED_STATE.profile.avatarUrl);
+                    setAvatarUrl('');
                     setPhotoError(null);
                   }}
                   aria-label="Delete photo and use default"
@@ -172,9 +181,9 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 </button>
               </div>
               <p className="text-label-sm text-on-surface-variant">
-                {avatarUrl === SEED_STATE.profile.avatarUrl
-                  ? 'Using default photo. PNG, JPG, or WebP (max 5 MB).'
-                  : 'PNG, JPG, or WebP. Delete to restore the default photo.'}
+                {!avatarUrl
+                  ? 'Using the default user icon. PNG, JPG, or WebP (max 5 MB).'
+                  : 'PNG, JPG, or WebP. Delete to restore the default user icon.'}
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ export const SEED_STATE: AppState = {
     name: 'Alex',
     role: 'Student',
     bio: '',
-    avatarUrl: ASSETS.avatarAlex,
+    avatarUrl: '',
     weeklyTarget: 12,
     showTimeBlocking: true,
     dailyReminders: true,
