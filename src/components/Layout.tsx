@@ -19,13 +19,7 @@ const PAGE_LABELS: Record<NavPage, string> = {
   progress: 'Progress',
 };
 
-export function Layout({
-  children,
-  onSignOut,
-}: {
-  children: React.ReactNode;
-  onSignOut: () => void;
-}) {
+export function Layout({ children }: { children: React.ReactNode }) {
   const {
     state,
     activePage,
@@ -451,17 +445,6 @@ export function Layout({
                   >
                     <span className="material-symbols-outlined text-title-md">bar_chart</span>
                     Weekly review
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileMenuOpen(false);
-                      onSignOut();
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-body-sm text-error hover:bg-error-container"
-                  >
-                    <span className="material-symbols-outlined text-title-md">logout</span>
-                    Log out
                   </button>
                 </div>
               )}

@@ -1,25 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
-import {createAuthRouter} from './server/auth.mjs';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      {
-        name: 'freductive-auth-api',
-        configureServer(server) {
-          const api = express();
-          api.use(express.json({limit: '16kb'}));
-          api.use('/auth', createAuthRouter());
-          server.middlewares.use('/api', api);
-        },
-      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
