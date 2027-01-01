@@ -21,7 +21,6 @@ export function GoalsView() {
     updateGoal,
     setPrimaryGoal,
     updateGoalStatus,
-    toggleGoalMilestone,
     deleteGoal,
     pendingGoalDetailId,
     setPendingGoalDetailId,
@@ -40,7 +39,6 @@ export function GoalsView() {
   const [category, setCategory] = useState('Career & Skills');
   const [targetDate, setTargetDate] = useState('2027-03-30');
   const [whyItMatters, setWhyItMatters] = useState('');
-  const [milestonesText, setMilestonesText] = useState('');
   const [placement, setPlacement] = useState<'primary' | 'active' | 'later' | 'completed'>('later');
 
   useEffect(() => {
@@ -69,6 +67,9 @@ export function GoalsView() {
 
   const primaryGoal = activeGoals.find((g) => g.isPrimary) ?? activeGoals[0];
   const detailGoal = detailGoalId ? state.goals.find((g) => g.id === detailGoalId) : null;
+  const detailProjects = detailGoal
+    ? state.projects.filter((project) => project.goalId === detailGoal.id)
+    : [];
 
   const closeGoalModal = () => {
     setCreateOpen(false);
@@ -82,7 +83,6 @@ export function GoalsView() {
     setCategory('Career & Skills');
     setTargetDate('2027-03-30');
     setWhyItMatters('');
-    setMilestonesText('');
     setPlacement(activeGoals.length < 3 ? 'active' : 'later');
     setCreateOpen(true);
   };
@@ -98,7 +98,6 @@ export function GoalsView() {
     setCategory(target.category);
     setTargetDate(target.targetDate);
     setWhyItMatters(target.whyItMatters ?? '');
-    setMilestonesText(target.milestones.map((m) => m.title).join(', '));
     setPlacement(
       target.isPrimary
         ? 'primary'
@@ -122,7 +121,6 @@ export function GoalsView() {
       category,
       targetDate,
       whyItMatters,
-      milestonesText,
       isPrimary: effectivePlacement === 'primary',
       status:
         effectivePlacement === 'later'
@@ -141,7 +139,6 @@ export function GoalsView() {
     setCategory('Career & Skills');
     setTargetDate('2027-03-30');
     setWhyItMatters('');
-    setMilestonesText('');
     setPlacement(activeGoals.length + (effectivePlacement === 'later' || effectivePlacement === 'completed' ? 0 : 1) < 3 ? 'active' : 'later');
     closeGoalModal();
   };
@@ -217,9 +214,17 @@ export function GoalsView() {
 
       {/* Section 2: Primary Focus Goal */}
       {primaryGoal && (() => {
-        const pct = getGoalProgress(primaryGoal.milestones);
-        const completedCount = primaryGoal.milestones.filter((m) => m.completed).length;
-        const nextMilestone = primaryGoal.milestones.find((m) => !m.completed)?.title ?? 'All milestones completed';
+        const primaryProjects = state.projects.filter((project) => project.goalId === primaryGoal.id);
+        const completedProjectCount = primaryProjects.filter(
+          (project) => project.status === 'Completed'
+        ).length;
+        const pct =
+          primaryProjects.length > 0
+            ? Math.round((completedProjectCount / primaryProjects.length) * 100)
+            : 0;
+        const nextProject =
+          primaryProjects.find((project) => project.status !== 'Completed')?.name ??
+          'All projects completed';
         return (
           <section>
             <article className="bg-primary-container border border-outline rounded-xl p-6 flex flex-col gap-5">
@@ -257,17 +262,17 @@ export function GoalsView() {
                     </span>
                   </div>
                   <p className="text-body-md text-on-surface-variant tabular-nums">
-                    {completedCount} / {primaryGoal.milestones.length} milestones completed
+                    {completedProjectCount} / {primaryProjects.length} projects completed
                   </p>
                 </div>
 
                 <div className="lg:col-span-5 bg-surface-container-lowest/90 border border-outline rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="font-label text-label-md text-on-secondary-container">
-                      Next milestone
+                      Next project
                     </p>
                     <p className="font-title text-title-md text-on-surface mt-0.5">
-                      {nextMilestone}
+                      {nextProject}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -586,32 +591,38 @@ export function GoalsView() {
             )}
             <div>
               <h3 className="font-title text-title-md text-on-surface mb-2">Milestones</h3>
-              <ul className="flex flex-col gap-2">
-                {detailGoal.milestones.map((m) => (
-                  <li key={m.id}>
-                    <label className="flex items-center gap-3 p-3 rounded-md border border-outline hover:bg-surface-container-low cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={m.completed}
-                        onChange={() => toggleGoalMilestone(detailGoal.id, m.id)}
-                        className="checkbox-circle"
-                      />
-                      <span
-                        className={`text-body-md flex-1 ${
-                          m.completed ? 'line-through text-on-surface-variant' : 'text-on-surface'
-                        }`}
-                      >
-                        {m.title}
-                      </span>
-                      {m.completedDate && (
-                        <span className="text-label-sm text-on-surface-variant">
-                          {m.completedDate}
-                        </span>
-                      )}
-                    </label>
-                  </li>
-                ))}
-              </ul>
+              {detailProjects.length > 0 ? (
+                <ul className="flex flex-col gap-2">
+                  {detailProjects.map((project) => {
+                    const isCompleted = project.status === 'Completed';
+                    return (
+                      <li key={project.id}>
+                        <label className="flex items-center gap-3 p-3 rounded-md border border-outline">
+                          <input
+                            type="checkbox"
+                            checked={isCompleted}
+                            readOnly
+                            className="checkbox-circle"
+                          />
+                          <span
+                            className={`text-body-md flex-1 ${
+                              isCompleted
+                                ? 'line-through text-on-surface-variant'
+                                : 'text-on-surface'
+                            }`}
+                          >
+                            {project.name}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="text-body-sm text-on-surface-variant">
+                  No projects are linked to this goal.
+                </p>
+              )}
             </div>
             <footer className="flex items-center justify-between pt-3 border-t border-outline">
               <button
@@ -709,16 +720,6 @@ export function GoalsView() {
               value={whyItMatters}
               onChange={(e) => setWhyItMatters(e.target.value)}
               placeholder="Keep your motivation front and center"
-              className="w-full rounded-md border border-outline bg-surface-container-lowest px-3.5 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md text-on-surface">Optional milestones</span>
-            <input
-              type="text"
-              value={milestonesText}
-              onChange={(e) => setMilestonesText(e.target.value)}
-              placeholder="e.g., Wireframes, Prototype, Beta Launch"
               className="w-full rounded-md border border-outline bg-surface-container-lowest px-3.5 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none"
             />
           </label>

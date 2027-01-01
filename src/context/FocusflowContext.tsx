@@ -905,10 +905,7 @@ export function FocusflowProvider({ children }: { children: React.ReactNode }) {
       isPrimary,
       targetDate: input.targetDate || '2027-03-30',
       whyItMatters: input.whyItMatters?.trim() || undefined,
-      milestones:
-        parsedMilestones.length > 0
-          ? parsedMilestones
-          : [{ id: `gm-${Date.now()}-0`, title: 'Define first milestone', completed: false }],
+      milestones: parsedMilestones,
     };
 
     setState((prev) => {
